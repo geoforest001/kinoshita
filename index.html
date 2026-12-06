@@ -13,8 +13,17 @@ html,body,#map{height:100%;margin:0}
 #list{position:absolute;z-index:1000;top:10px;right:10px;background:#fffd;border-radius:8px;padding:6px 10px;font:13px sans-serif;max-height:60vh;overflow:auto}
 #list div{padding:2px 0;cursor:pointer}
 #list .done{color:#888;text-decoration:line-through}
+#sheet{display:none}
+@page{size:A4 portrait;margin:0}
+@media print{
+ html,body{height:auto;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ #map,#list{display:none!important}
+ #sheet{display:block;width:210mm;height:297mm;position:relative;overflow:hidden;page-break-after:avoid}
+ #sheet img{display:block;width:210mm;height:auto;margin:0 auto}
+ #sheet p{position:absolute;left:0;right:0;bottom:6mm;margin:0;text-align:center;font:9pt sans-serif;color:#555}
+}
 </style></head><body>
-<div id="map"></div><div id="list" style="display:none"><b>チェックポイント</b> <span id="cnt"></span></div>
+<div id="map"></div><div id="sheet"><img id="sheetimg" alt="木ノ下駅ロゲイニングマップ"><p id="sheeturl"></p></div><div id="list" style="display:none"><b>チェックポイント</b> <span id="cnt"></span></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 const B=[[35.89662224172881,137.9935132168701],[35.90865722128647,137.9824027070256]];
@@ -22,7 +31,8 @@ const P=[{"n": 1, "name": "シャントン", "cat": "定食屋", "url": "https:/
 const SHOW_CP=false; // true にするとチェックポイント(番号・一覧)を再表示
 const map=L.map('map',{maxBoundsViscosity:.5});
 const gsi=L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png',{maxNativeZoom:18,maxZoom:20,attribution:'国土地理院'});
-const ill=L.layerGroup([L.imageOverlay('basemap.jpg?v=20261206c',B,{opacity:1})]).addTo(map); // イラストマップ(透過度0%・地理院地図は見えない)
+const IMG='basemap.jpg?v=20261206c';
+const ill=L.layerGroup([L.imageOverlay(IMG,B,{opacity:1})]).addTo(map); // イラストマップ(透過度0%・地理院地図は見えない)
 L.control.layers({'イラストマップ':ill,'地理院地図':gsi},null,{collapsed:false,position:'topright'}).addTo(map);
 map.on('baselayerchange',()=>map.closePopup());
 map.fitBounds(B);
@@ -61,5 +71,15 @@ const LocBtn=L.Control.extend({options:{position:'topleft'},onAdd(){
   else{a.style.opacity=.5;alert('現在地を取得中です。位置情報の利用を許可してください。')}});
  return a}});
 new LocBtn().addTo(map);
+// A4印刷(イラストマップをそのまま1枚に出力。ブラウザの印刷画面で「PDFに保存」も可)
+const sheetimg=document.getElementById('sheetimg');sheetimg.src=IMG;
+document.getElementById('sheeturl').textContent='最新の地図(スマホ版): '+location.origin+location.pathname;
+const doPrint=()=>{const go=()=>window.print();sheetimg.complete?go():sheetimg.addEventListener('load',go,{once:true})};
+const PrintBtn=L.Control.extend({options:{position:'topright'},onAdd(){
+ const a=L.DomUtil.create('a','leaflet-bar leaflet-control');a.href='#';a.title='A4で印刷 / PDF保存';a.setAttribute('role','button');
+ a.style.cssText='display:block;padding:6px 10px;background:#fff;font:13px sans-serif;color:#222;text-decoration:none;cursor:pointer';a.textContent='A4印刷';
+ L.DomEvent.disableClickPropagation(a);L.DomEvent.on(a,'click',ev=>{L.DomEvent.preventDefault(ev);doPrint()});return a}});
+new PrintBtn().addTo(map);
+if(/[?&]print\b/.test(location.search))doPrint();
 map.on('click',()=>map.closePopup());
 </script></body></html>
