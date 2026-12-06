@@ -73,7 +73,7 @@ const LocBtn=L.Control.extend({options:{position:'topleft'},onAdd(){
 new LocBtn().addTo(map);
 // A4印刷(イラストマップをそのまま1枚に出力。ブラウザの印刷画面で「PDFに保存」も可)
 const sheetimg=document.getElementById('sheetimg');sheetimg.src=IMG;
-document.getElementById('sheeturl').textContent='最新の地図(スマホ版): '+location.origin+location.pathname;
+document.getElementById('sheeturl').textContent='主催:UTパレット';
 const doPrint=()=>{const go=()=>window.print();sheetimg.complete?go():sheetimg.addEventListener('load',go,{once:true})};
 const PrintBtn=L.Control.extend({options:{position:'topright'},onAdd(){
  const a=L.DomUtil.create('a','leaflet-bar leaflet-control');a.href='#';a.title='A4で印刷 / PDF保存';a.setAttribute('role','button');
