@@ -41,8 +41,11 @@ const IW=1206,IH=1613,LAT0=B[1][0],LAT1=B[0][0],LON0=B[1][1],LON1=B[0][1];
 const ll=(x,y)=>[LAT0-(LAT0-LAT1)*y/IH,LON0+(LON1-LON0)*x/IW];
 P.forEach(p=>{
  const r=L.rectangle([ll(p.ix-p.w/2,p.iy-p.h/2),ll(p.ix+p.w/2,p.iy+p.h/2)],{stroke:false,fill:true,fillOpacity:0,className:'hit'}).addTo(map);
- r.bindTooltip(p.name,{sticky:true,className:'nm'});
- r.on('click',()=>window.open(p.url,'_blank','noopener'));
+ const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ const pop=L.popup({autoClose:true,closeOnClick:false,closeButton:true}).setContent('<b>'+esc(p.name)+'</b><br>'+esc(p.cat)+'<br><small>もう一度タップでGoogleマップ</small><br><a href="'+esc(p.url)+'" target="_blank" rel="noopener">Googleマップで開く</a>');
+ r.on('click',e=>{L.DomEvent.stopPropagation(e);
+  if(map.hasLayer(pop)){window.open(p.url,'_blank','noopener');map.closePopup(pop)}
+  else pop.setLatLng(ll(p.ix,p.iy-p.h/2)).openOn(map)});
 });
 let me,last;map.on('locationfound',e=>{last=e.latlng;me?me.setLatLng(e.latlng):me=L.circleMarker(e.latlng,{radius:8,color:'#fff',fillColor:'#2a6df4',fillOpacity:1}).addTo(map)});
 map.on('locationerror',()=>{const b=document.getElementById('loc');if(b){b.title='現在地を取得できません(位置情報の許可を確認してください)';b.style.opacity=.5}});
@@ -56,4 +59,5 @@ const LocBtn=L.Control.extend({options:{position:'topleft'},onAdd(){
   else{a.style.opacity=.5;alert('現在地を取得中です。位置情報の利用を許可してください。')}});
  return a}});
 new LocBtn().addTo(map);
+map.on('click',()=>map.closePopup());
 </script></body></html>
