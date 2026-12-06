@@ -44,6 +44,16 @@ P.forEach(p=>{
  r.bindTooltip(p.name,{sticky:true,className:'nm'});
  r.on('click',()=>window.open(p.url,'_blank','noopener'));
 });
-let me;map.on('locationfound',e=>{me?me.setLatLng(e.latlng):me=L.circleMarker(e.latlng,{radius:8,color:'#fff',fillColor:'#2a6df4',fillOpacity:1}).addTo(map)});
+let me,last;map.on('locationfound',e=>{last=e.latlng;me?me.setLatLng(e.latlng):me=L.circleMarker(e.latlng,{radius:8,color:'#fff',fillColor:'#2a6df4',fillOpacity:1}).addTo(map)});
+map.on('locationerror',()=>{const b=document.getElementById('loc');if(b){b.title='現在地を取得できません(位置情報の許可を確認してください)';b.style.opacity=.5}});
 map.locate({watch:true,enableHighAccuracy:true});
+const LocBtn=L.Control.extend({options:{position:'topleft'},onAdd(){
+ const a=L.DomUtil.create('a','leaflet-bar leaflet-control');a.id='loc';a.href='#';a.title='現在地';a.setAttribute('role','button');a.setAttribute('aria-label','現在地へ移動');
+ a.style.cssText='display:block;width:34px;height:34px;line-height:34px;text-align:center;background:#fff;font-size:20px;color:#2a6df4;text-decoration:none;cursor:pointer';a.textContent='◎';
+ L.DomEvent.disableClickPropagation(a);
+ L.DomEvent.on(a,'click',ev=>{L.DomEvent.preventDefault(ev);
+  if(last){map.flyTo(last,Math.max(map.getZoom(),17))}
+  else{a.style.opacity=.5;alert('現在地を取得中です。位置情報の利用を許可してください。')}});
+ return a}});
+new LocBtn().addTo(map);
 </script></body></html>
