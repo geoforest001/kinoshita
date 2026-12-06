@@ -22,7 +22,7 @@ const P=[{"n": 1, "name": "シャントン", "cat": "定食屋", "url": "https:/
 const SHOW_CP=false; // true にするとチェックポイント(番号・一覧)を再表示
 const map=L.map('map',{maxBoundsViscosity:.5});
 const gsi=L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png',{maxNativeZoom:18,maxZoom:20,attribution:'国土地理院'});
-const ill=L.layerGroup([L.imageOverlay('basemap.jpg',B,{opacity:1})]).addTo(map); // イラストマップ(透過度0%・地理院地図は見えない)
+const ill=L.layerGroup([L.imageOverlay('basemap.jpg?v=20261206b',B,{opacity:1})]).addTo(map); // イラストマップ(透過度0%・地理院地図は見えない)
 L.control.layers({'イラストマップ':ill,'地理院地図':gsi},null,{collapsed:false,position:'topright'}).addTo(map);
 map.on('baselayerchange',()=>map.closePopup());
 map.fitBounds(B);
