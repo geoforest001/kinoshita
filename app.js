@@ -3,9 +3,9 @@ if (!window.L) {document.getElementById('loading').textContent='Leafletを読み
 document.getElementById('loading').remove();
 const $=id=>document.getElementById(id), bounds=L.latLngBounds(window.V69_BOUNDS), data=window.KINOSHITA_DATA;
 const rotationAvailable=typeof L.Map.prototype.setBearing==='function';
-const map=L.map('map',{maxZoom:21,minZoom:3,zoomSnap:0.25,rotate:rotationAvailable,bearing:0,pitch:0,rotateControl:false,boxZoom:false,shiftKeyRotate:false,touchRotate:rotationAvailable,touchPitch:false,pitchDrag:false,compassBearing:false}).fitBounds(bounds,{paddingTopLeft:[12,174],paddingBottomRight:[12,20]});
-const gsi=L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png',{maxNativeZoom:18,maxZoom:21,attribution:'<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">地理院タイル（淡色地図）</a>'}).addTo(map);
-const photo=L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/{z}/{x}/{y}.jpg',{maxNativeZoom:18,maxZoom:21,attribution:'<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">地理院タイル（全国最新写真）</a>'});
+const map=L.map('map',{maxZoom:19,minZoom:3,zoomSnap:0.25,rotate:rotationAvailable,bearing:0,pitch:0,rotateControl:false,boxZoom:false,shiftKeyRotate:false,touchRotate:rotationAvailable,touchPitch:false,pitchDrag:false,compassBearing:false}).fitBounds(bounds,{paddingTopLeft:[12,174],paddingBottomRight:[12,20]});
+const gsi=L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png',{maxNativeZoom:18,maxZoom:19,attribution:'<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">地理院タイル（淡色地図）</a>'}).addTo(map);
+const photo=L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/{z}/{x}/{y}.jpg',{maxNativeZoom:18,maxZoom:19,attribution:'<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">地理院タイル（全国最新写真）</a>'});
 const image=L.imageOverlay('data/v69.png',bounds,{className:'v69-image',interactive:false,attribution:'木ノ下駅周辺マップ'}).addTo(map);
 const markers=new Map(), listButtons=new Map(); let selected=null;
 const circ=n=>String.fromCodePoint(0x245f+n);
