@@ -6,7 +6,8 @@ const rotationAvailable=typeof L.Map.prototype.setBearing==='function';
 const map=L.map('map',{maxZoom:19,minZoom:3,zoomSnap:0.25,rotate:rotationAvailable,bearing:0,pitch:0,rotateControl:false,boxZoom:false,shiftKeyRotate:false,touchRotate:rotationAvailable,touchPitch:false,pitchDrag:false,compassBearing:false}).fitBounds(bounds,{paddingTopLeft:[12,174],paddingBottomRight:[12,20]});
 const gsi=L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png',{maxNativeZoom:18,maxZoom:19,attribution:'<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">地理院タイル（淡色地図）</a>'}).addTo(map);
 const photo=L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/{z}/{x}/{y}.jpg',{maxNativeZoom:18,maxZoom:19,attribution:'<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">地理院タイル（全国最新写真）</a>'});
-const image=L.imageOverlay('data/v69.png',bounds,{className:'v69-image',interactive:false,attribution:'木ノ下駅周辺マップ'}).addTo(map);
+// 木ノ下駅周辺マップは data/v69.png を z13-18 の256pxタイルに切り分けて表示(地理院タイルと同じ描画方式。ズレ・スマホでの巨大画像対策)
+const image=L.tileLayer('data/tiles/{z}/{x}/{y}.png?v=20261208',{tileSize:256,bounds:bounds,noWrap:true,minNativeZoom:13,maxNativeZoom:18,maxZoom:19,zIndex:5,updateWhenZooming:false,keepBuffer:4,attribution:'木ノ下駅周辺マップ'}).addTo(map);
 const markers=new Map(), listButtons=new Map(); let selected=null;
 const circ=n=>String.fromCodePoint(0x245f+n);
 function safeLink(parent,label,url){if(!url)return;try{const u=new URL(url);if(!['https:','http:'].includes(u.protocol))return;const a=document.createElement('a');a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';a.textContent=label+' ↗';parent.append(a);}catch{}}
