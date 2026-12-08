@@ -26,7 +26,6 @@ function selectMap(mode){
   if(!map.hasLayer(gsi))gsi.addTo(map);
   if(mode==='v69'){
    if(!map.hasLayer(image))image.addTo(map);
-   image.bringToBack();
    if(rotationAvailable)map.setBearing(0);
    fitMap();
   }else if(map.hasLayer(image))map.removeLayer(image);
