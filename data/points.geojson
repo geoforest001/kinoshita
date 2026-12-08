@@ -1,0 +1,365 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": 1,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          137.98765394,
+          35.90063659
+        ]
+      },
+      "properties": {
+        "順番": 1,
+        "参加事業者名": "UTパレット",
+        "種別": "コミュニティ センター",
+        "紹介文": "若者や地元の人のハブになることを目指し4年目。",
+        "12/30に営業": "★",
+        "Webサイト": "https://kodomonomiraisya.com/utpalette/",
+        "GoogleMap": "https://maps.app.goo.gl/Eif5Pv4c8CzigY7s7"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 2,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          137.98722095,
+          35.90083059
+        ]
+      },
+      "properties": {
+        "順番": 2,
+        "参加事業者名": "さくら＊みらい塾",
+        "種別": "教育機関",
+        "紹介文": "知る人ぞ知る、小中高生向け【次世代型】学習塾",
+        "12/30に営業": null,
+        "Webサイト": "https://senohsya.com/",
+        "GoogleMap": "https://maps.app.goo.gl/nzCSEF4eRhYF4M2f6"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 3,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          137.98775528,
+          35.90036052
+        ]
+      },
+      "properties": {
+        "順番": 3,
+        "参加事業者名": "SLOWHAND",
+        "種別": "BAR",
+        "紹介文": "音楽と食事のお店。時々ライブもやっています",
+        "12/30に営業": "★",
+        "Webサイト": null,
+        "GoogleMap": "https://maps.app.goo.gl/Hbr77EpN8nwC8eQF9"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 4,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          137.98846466,
+          35.90086043
+        ]
+      },
+      "properties": {
+        "順番": 4,
+        "参加事業者名": "箕輪建設工業株式会社",
+        "種別": "建設会社",
+        "紹介文": "土木、解体、建築、リフォーム、外構なら。",
+        "12/30に営業": "★",
+        "Webサイト": "https://minoken-nagano.co.jp/",
+        "GoogleMap": "https://maps.app.goo.gl/KoD2dTcGKmmr69vSA"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 5,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          137.98876868,
+          35.90006206
+        ]
+      },
+      "properties": {
+        "順番": 5,
+        "参加事業者名": "有限会社ヒライ",
+        "種別": "建設業",
+        "紹介文": "基礎工事、外構工事、キエーロのヒライです！",
+        "12/30に営業": null,
+        "Webサイト": null,
+        "GoogleMap": "https://maps.app.goo.gl/2B5hipG5ZCJ8reEA6"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 6,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          137.98600487,
+          35.90041275
+        ]
+      },
+      "properties": {
+        "順番": 6,
+        "参加事業者名": "たちばな歯科医院",
+        "種別": "歯科医院",
+        "紹介文": "地域の歯の健康を支えるとてもやさしい歯医者さん",
+        "12/30に営業": null,
+        "Webサイト": null,
+        "GoogleMap": "https://maps.app.goo.gl/QhzNn39DWRaFqeiS9"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 7,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          137.98565479,
+          35.90130066
+        ]
+      },
+      "properties": {
+        "順番": 7,
+        "参加事業者名": "中川医院",
+        "種別": "医療施設",
+        "紹介文": "子どもからご高齢の方まで家族で通える内科",
+        "12/30に営業": null,
+        "Webサイト": "https://www.nakagawa-iin-nakaminowa.com/",
+        "GoogleMap": "https://maps.app.goo.gl/CYeSPL53i6XAcYTs9"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 8,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          137.98882396,
+          35.90200948
+        ]
+      },
+      "properties": {
+        "順番": 8,
+        "参加事業者名": "大東畳店",
+        "種別": "畳販売店",
+        "紹介文": "長年、箕輪町で畳の製造販売のお店です。",
+        "12/30に営業": null,
+        "Webサイト": null,
+        "GoogleMap": "https://maps.app.goo.gl/xPPwcX7E1gc7SNu27"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 9,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          137.98529549,
+          35.89982329
+        ]
+      },
+      "properties": {
+        "順番": 9,
+        "参加事業者名": "ますや旅館",
+        "種別": "旅館",
+        "紹介文": "地域の皆様に支えられ江戸時代から400年",
+        "12/30に営業": null,
+        "Webサイト": null,
+        "GoogleMap": "https://maps.app.goo.gl/o7whtkSicjqV8bj48"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 10,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          137.98764473,
+          35.90206917
+        ]
+      },
+      "properties": {
+        "順番": 10,
+        "参加事業者名": "法界寺",
+        "種別": "仏教寺院",
+        "紹介文": "高遠の名工 守屋貞治の石仏がある浄土宗のお寺",
+        "12/30に営業": null,
+        "Webサイト": null,
+        "GoogleMap": "https://maps.app.goo.gl/m3kUrf77ZDkqBZfP8"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 11,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          137.98751575,
+          35.90239747
+        ]
+      },
+      "properties": {
+        "順番": 11,
+        "参加事業者名": "シャントン",
+        "種別": "定食屋",
+        "紹介文": "スープ系ローメンの専門店 昭和30年代に創業",
+        "12/30に営業": null,
+        "Webサイト": null,
+        "GoogleMap": "https://maps.app.goo.gl/A275XyLG7TnxvZpp7"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 12,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          137.98723016,
+          35.90249447
+        ]
+      },
+      "properties": {
+        "順番": 12,
+        "参加事業者名": "林屋",
+        "種別": "米販売店",
+        "紹介文": "米で楽天市場に出店して14年目を迎えました",
+        "12/30に営業": null,
+        "Webサイト": "https://www.rakuten.co.jp/auc-hayashiya-kome/info.html",
+        "GoogleMap": "https://maps.app.goo.gl/rDSjR8jWCQmt1Hu9A"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 13,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          137.98688008,
+          35.902487
+        ]
+      },
+      "properties": {
+        "順番": 13,
+        "参加事業者名": "ヤマコ中村商店",
+        "種別": "コンビニ",
+        "紹介文": "四季、伝統、イベントの趣旨に合ったお弁当出店",
+        "12/30に営業": "★",
+        "Webサイト": null,
+        "GoogleMap": "https://maps.app.goo.gl/11MKd5PVJBgesCoL6"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 14,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          137.98663133,
+          35.90257654
+        ]
+      },
+      "properties": {
+        "順番": 14,
+        "参加事業者名": "中村理容室",
+        "種別": "美容院",
+        "紹介文": "高齢者にも優しいお店 お話に、暖まりにおいで。",
+        "12/30に営業": "★",
+        "Webサイト": null,
+        "GoogleMap": "https://maps.app.goo.gl/5skf26uSm3ynmV5b9"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 15,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          137.98568243,
+          35.90319582
+        ]
+      },
+      "properties": {
+        "順番": 15,
+        "参加事業者名": "信濃屋本店",
+        "種別": "自動車販売店",
+        "紹介文": "創業百年の車屋です 地元愛あふれるお店です！",
+        "12/30に営業": null,
+        "Webサイト": "https://itp.ne.jp/zenkoku/nagano/minowamachi/oazanakaminowa/seikatsu/jidosha-baiku/jidoshasaken-seibi/jidoushaseibi/202330568000000899",
+        "GoogleMap": "https://maps.app.goo.gl/Ls1hYCNtp7yGAGtn7"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 16,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          137.99129296,
+          35.90014414
+        ]
+      },
+      "properties": {
+        "順番": 16,
+        "参加事業者名": "NAGANO PARKOUR GUILD COURAGE",
+        "種別": "スポーツジム",
+        "紹介文": "長野県初パルクールジム 体験できます。",
+        "12/30に営業": "★",
+        "Webサイト": "https://nagananpk.jimdofree.com/パルクールジム/",
+        "GoogleMap": "https://maps.app.goo.gl/i3q7tLkccFCvq2Ww6"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 17,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          137.99145879,
+          35.89975614
+        ]
+      },
+      "properties": {
+        "順番": 17,
+        "参加事業者名": "南信家具センター Chloros Furniture",
+        "種別": "家具店",
+        "紹介文": "天然木を主体としたオーダー家具を製作",
+        "12/30に営業": "★",
+        "Webサイト": "https://www.chloros-furniture.com/",
+        "GoogleMap": "https://maps.app.goo.gl/uLkuS79KjAoFUr9D9"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 18,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          137.98488092,
+          35.90275561
+        ]
+      },
+      "properties": {
+        "順番": 18,
+        "参加事業者名": "カニサワ薬局",
+        "種別": "調剤薬局",
+        "紹介文": "地域の健康を支える かかりつけ薬局",
+        "12/30に営業": null,
+        "Webサイト": null,
+        "GoogleMap": "https://maps.app.goo.gl/EkdUPFNpSNG5JRyB9"
+      }
+    }
+  ]
+}
